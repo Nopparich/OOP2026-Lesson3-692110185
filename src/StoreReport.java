@@ -9,22 +9,18 @@ public class StoreReport {
         this.storeName = storeName;
     }
 
-    static void printHeader() {
-        System.out.println("=== " + storeName + " ===");
+    void printHeader() {
+        System.out.println("=== " + this.storeName + " ===");
         reportsPrinted++;
     }
 
-    void printFooter() {
-        System.out.println("Reports printed: " + reportsPrinted);
-    }
-
-    static int getReportsPrinted() {     // must stay static
-        return this.reportsPrinted;
+    static int getReportsPrinted() {
+        return reportsPrinted;
     }
 
     public static void main(String[] args) {
-        StoreReport r = new StoreReport("Campus Store");
-        printHeader();
-        printFooter();
+        StoreReport report = new StoreReport("Campus Store");
+        report.printHeader();
+        System.out.println("Reports printed: " + getReportsPrinted());
     }
 }
